@@ -1,4 +1,4 @@
-name: Hermes Agent
+name: Hermes Agent v1
 version: 0.1.0
 slug: hermes
 description: Hermes Agent (Nous Research) with its web dashboard in the sidebar.
@@ -6,7 +6,7 @@ url: https://github.com/alexandrevilain/ha-hermes-addon
 ingress: true
 ingress_stream: true
 panel_icon: mdi:robot
-panel_title: Hermes
+panel_title: Hermes v1
 init: false
 arch:
   - amd64
@@ -33,4 +33,3 @@ schema:
   ssl: bool
   certfile: str
   keyfile: str
-image: ghcr.io/alexandrevilain/ha-hermes-addon
