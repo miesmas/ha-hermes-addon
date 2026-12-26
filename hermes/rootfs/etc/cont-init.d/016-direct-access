@@ -69,6 +69,15 @@ if not os.path.isfile(SECRET) or not os.path.getsize(SECRET):
     write_private(SECRET, secrets.token_hex(32))
 shutil.copy(SECRET, os.path.join(ENV_DIR, "HERMES_DASHBOARD_BASIC_AUTH_SECRET"))
 
+# Since Hermes v1 the gateways run as "hermes" and load ENV_DIR with
+# with-contenv. A root-only file there makes them crash in a loop, so give the
+# hermes group read access.
+for name in (*env, "HERMES_DASHBOARD_BASIC_AUTH_SECRET"):
+    path = os.path.join(ENV_DIR, name)
+    if os.path.exists(path):
+        shutil.chown(path, group="hermes")
+        os.chmod(path, 0o640)
+
 # Start from an empty folder: like ENV_DIR, /run survives a restart, and links
 # from the previous start (e.g. the TLS files when "ssl" was on) must go.
 shutil.rmtree(RUN_DIR, ignore_errors=True)
